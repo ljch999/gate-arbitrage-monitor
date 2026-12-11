@@ -148,7 +148,7 @@ input[type="number"] {
 
 <div class="footer">
   数据来源：Gate.io 公开 API · 仅供学习与研究 · 不构成投资建议<br>
-  最后更新时间以页面显示为准 · 刷新间隔约 12 秒
+  最后更新时间以页面显示为准 · 刷新间隔 1 秒
 </div>
 
 <script>
@@ -209,7 +209,7 @@ function renderTriangular() {
   });
 
   const opportunities = [];
-  const bases = ['BTC', 'ETH', 'BNB', 'SOL', 'XRP', 'ADA', 'DOGE', 'DOT', 'AVAX', 'LINK'];
+  const bases = ['BTC', 'ETH', 'BNB', 'SOL', 'XRP', 'ADA', 'DOGE', 'DOT', 'AVAX', 'LINK', 'MATIC', 'UNI', 'LTC', 'BCH', 'ATOM', 'NEAR', 'APT', 'ARB', 'OP', 'SUI'];
   const intermediates = ['BTC', 'ETH', 'USDT'];
 
   Object.keys(priceMap).forEach(pair => {
@@ -277,7 +277,7 @@ function renderFunding() {
       last: t.last
     }))
     .sort((a, b) => Math.abs(b.rate) - Math.abs(a.rate))
-    .slice(0, 40);
+    .slice(0, 50);
 
   if (list.length === 0) {
     document.getElementById('fundingContent').innerHTML = '<p>暂无数据</p>';
@@ -312,7 +312,7 @@ function renderBasis() {
     const spot = spotMap[pair];
     const fut = parseFloat(f.last);
     const basis = ((fut - spot) / spot) * 100;
-    if (Math.abs(basis) > 0.1) {
+    if (Math.abs(basis) > 0.05) {
       basisList.push({
         pair,
         spot: spot.toFixed(4),
@@ -324,7 +324,7 @@ function renderBasis() {
   });
 
   basisList.sort((a, b) => Math.abs(parseFloat(b.basis)) - Math.abs(parseFloat(a.basis)));
-  const top = basisList.slice(0, 30);
+  const top = basisList.slice(0, 40);
 
   if (top.length === 0) {
     document.getElementById('basisContent').innerHTML = '<p class="neutral">当前基差较小。</p>';
@@ -365,7 +365,7 @@ function toggleAuto() {
 
 function startTimer() {
   clearInterval(timer);
-  timer = setInterval(fetchData, 12000);
+  timer = setInterval(fetchData, 1000);
 }
 
 // Init
